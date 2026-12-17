@@ -3,24 +3,34 @@
 Ứng dụng Frontend Web (phục vụ cả **Admin Portal** và **Driver Web**) cho **Hệ Thống Quản Lý Trạm Sạc Xe Điện** theo kiến trúc **SOA / Microservices**.
 
 ## Công nghệ sử dụng
-- **React 18 + TypeScript + Vite**
-- **Tailwind CSS v4**
+- **React 18 + TypeScript + Vite + React Router**
+- **Tailwind CSS v4 + Lucide Icons**
 - **Axios** (HTTP Client tích hợp tự động đính kèm `Authorization: Bearer <JWT>`, sinh mã truy vết `X-Correlation-Id`, và chuẩn hóa lỗi RFC 7807 `ProblemDetails`)
 
-## Cấu trúc thư mục (Phần 1 — Core Infrastructure)
+## Tiến độ triển khai
+- **Phần 1 [Hoàn thành]:** Hạ tầng dự án, `.env`, TypeScript API Contracts (7 Microservices), Axios Interceptors (`JWT`, `X-Correlation-Id`, `401/403/429`) và kiểm tra `/health`.
+- **Phần 2 [Hoàn thành]:** Xác thực JWT (`Login`, `Register` chọn vai trò `Driver`/`Admin`, đồng bộ `/api/identity/me`), `AuthContext`, bộ bảo vệ `ProtectedRoute` phân quyền RBAC (`DriverOrAdmin` / `AdminOnly`) và khung giao diện `DashboardLayout` responsive.
+
+## Cấu trúc thư mục hiện tại
 ```text
 src/
-├── config/
-│   └── env.ts               # Đọc biến môi trường từ .env (No Hardcoding)
+├── components/
+│   ├── auth/ProtectedRoute.tsx      # Chặn truy cập chưa đăng nhập / sai vai trò (403 RBAC)
+│   └── layout/DashboardLayout.tsx   # Sidebar & Topbar tự ẩn/hiện mục Admin theo Role
+├── config/env.ts                    # Biến môi trường .env (No Hardcoding)
+├── context/AuthContext.tsx          # Quản lý phiên JWT & tự đăng xuất khi 401
 ├── lib/
-│   ├── httpClient.ts        # Axios instance + Interceptors JWT / CorrelationId / RBAC Errors
-│   └── storage.ts           # Quản lý lưu trữ JWT Token & thông tin người dùng
+│   ├── httpClient.ts                # Axios instance + Interceptors
+│   └── storage.ts                   # Lưu trữ JWT Token & UserProfile
+├── pages/
+│   ├── LoginPage.tsx                # Đăng nhập (/api/identity/login)
+│   ├── RegisterPage.tsx             # Đăng ký Driver/Admin (/api/identity/register)
+│   ├── DashboardPage.tsx            # Trang tổng quan hồ sơ JWT & /health Gateway
+│   └── ComingSoonPage.tsx           # Khung chờ cho Phần 3–6
 ├── services/
-│   └── gatewayService.ts    # Kiểm tra kết nối sống tới Backend API Gateway (/health)
-├── types/
-│   └── api.ts               # TypeScript Contracts đồng bộ 1-1 với 7 Backend Microservices
-├── App.tsx                  # Màn hình kiểm tra kết nối Gateway & tiến độ 6 phần
-└── main.tsx
+│   ├── authService.ts               # Giao tiếp Identity.API
+│   └── gatewayService.ts            # Kiểm tra sức khỏe ApiGateway
+└── types/api.ts                     # TypeScript Contracts đồng bộ 7 Backend Microservices
 ```
 
 ## Hướng dẫn cài đặt & chạy cục bộ
