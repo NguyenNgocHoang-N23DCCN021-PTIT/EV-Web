@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* Thiết lập kiểu chữ và thanh cuộn gọn gàng cho giao diện điều hành EV Charging */
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
